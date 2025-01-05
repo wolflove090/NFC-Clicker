@@ -1,8 +1,10 @@
 var NFCPlugin = {
+    $ndef: null,
+
     // NFCからテキストデータを読み込み
     LoadFromNFCText: function(callbackPtr) {
         if ('NDEFReader' in window) {
-            const ndef = new NDEFReader();
+            ndef = new NDEFReader();
             ndef.scan().then(() => {
                 console.log('NFCスキャンを開始しました...');
 
@@ -52,7 +54,7 @@ var NFCPlugin = {
         if ('NDEFReader' in window) {
             console.log("start write");
 
-            const ndef = new NDEFReader();
+            ndef = new NDEFReader();
             const decoder = new TextDecoder();
 
             // ポインタを文字列に変換
@@ -72,4 +74,5 @@ var NFCPlugin = {
     }
 }
 
+autoAddDeps(NFCPlugin, '$ndef');
 mergeInto(LibraryManager.library, NFCPlugin);
