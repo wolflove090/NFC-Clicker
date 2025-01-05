@@ -1,5 +1,6 @@
 var NFCPlugin = {
     $ndef: null,
+    $actlr: null,
 
     // NFCからテキストデータを読み込み
     LoadFromNFCText: function(callbackPtr) {
@@ -56,12 +57,13 @@ var NFCPlugin = {
 
             ndef = new NDEFReader();
             const decoder = new TextDecoder();
+            actlr = new AbortController();
 
             // ポインタを文字列に変換
             const data = UTF8ToString(dataPtr);
             console.log(data);
 
-            ndef.write(data)
+            ndef.write(data, { signal: actlr.signal })
                 .then(() => {
                     console.log("NFCカードにデータを書き込みました: " + data);
                 })
@@ -71,8 +73,22 @@ var NFCPlugin = {
         } else {
             console.error('NFCがサポートされていないブラウザです。');
         }
+    },
+
+    Cancel: function() {
+        if(ndef == null)
+            return;
+
+        console.log("On Cancel");
+
+        ndef.onreading = null; // イベントリスナーを解除
+        if(actlr != null)
+        {
+            actlr.abort();
+        }
     }
 }
 
 autoAddDeps(NFCPlugin, '$ndef');
+autoAddDeps(NFCPlugin, '$actlr');
 mergeInto(LibraryManager.library, NFCPlugin);

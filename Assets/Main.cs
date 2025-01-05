@@ -32,6 +32,7 @@ public class Main : MonoBehaviour
     void OnLoadingCancel()
     {
         Debug.Log("Cancel");
+        NfcReader.OnCancel();
     }
 
     /// <summary>

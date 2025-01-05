@@ -23,6 +23,12 @@ public class NfcReader
     static extern void WriteToNFCText(string data);
 
     /// <summary>
+    /// NFC書き込み
+    /// </summary>
+    [DllImport("__Internal")]
+    static extern void Cancel();
+
+    /// <summary>
     /// NFC読み込み後のコールバックを定義
     /// </summary>
     [MonoPInvokeCallback(typeof(Action<string>))]
@@ -52,5 +58,11 @@ public class NfcReader
     public static void SaveData(string data)
     {
         WriteToNFCText(data);
+    }
+
+    public static void OnCancel()
+    {
+        Debug.Log("Cancel");
+        Cancel();
     }
 }
