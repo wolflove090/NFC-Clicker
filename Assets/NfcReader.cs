@@ -20,7 +20,7 @@ public class NfcReader
     /// NFC書き込み
     /// </summary>
     [DllImport("__Internal")]
-    static extern void WriteToNFCText(string data);
+    static extern void WriteToNFCText(string data, Action onWrote);
 
     /// <summary>
     /// NFC書き込み
@@ -73,7 +73,7 @@ public class NfcReader
     public static void SaveData(string data, Action onWrote)
     {
         _onWrote = onWrote;
-        WriteToNFCText(data);
+        WriteToNFCText(data, WriteCallback);
     }
 
     public static void OnCancel()
