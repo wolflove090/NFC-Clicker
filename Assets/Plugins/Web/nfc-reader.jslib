@@ -1,5 +1,4 @@
 var NFCPlugin = {
-
     // NFCからテキストデータを読み込み
     LoadFromNFCText: function(callbackPtr) {
         if ('NDEFReader' in window) {

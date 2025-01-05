@@ -9,16 +9,19 @@ public class Main : MonoBehaviour
     ObjectSpawner _spawner;
 
     [SerializeField]
-    TitleScreenController _titleScreen;
+    LoadingScreenController _loadingScreen;
 
+    [SerializeField]
+    TitleScreenController _titleScreen;
 
     [SerializeField]
     InGameScreenController _inGameScreen;
-
-    // int _clickCount;
     
     void Start()
     {
+        this._loadingScreen.Init(this.OnLoadingCancel);
+        this._loadingScreen.Inactive();
+
         this._titleScreen.Init(this.InitGame, this.LoadGame);
         this._titleScreen.Active();
 
@@ -26,16 +29,10 @@ public class Main : MonoBehaviour
         this._inGameScreen.Inactive();
     }
 
-    // void Update()
-    // {
-    //     // 画面タップでカウントを上昇
-    //     if (Input.GetMouseButtonDown(0))
-    //     {
-    //         this._clickCount++;
-
-    //         this.Refresh();
-    //     }
-    // }
+    void OnLoadingCancel()
+    {
+        Debug.Log("Cancel");
+    }
 
     /// <summary>
     /// 初期データで始める
@@ -56,13 +53,15 @@ public class Main : MonoBehaviour
     {
         Debug.Log("LoadGame");
 
+        this._loadingScreen.Active();
+
         NfcReader.LoadData((data) => {
             int count = int.Parse(data);
-            // this._clickCount = int.Parse(data);
             this._titleScreen.Inactive();
             this._inGameScreen.Active();
             this._spawner.Init(count, this.Refresh);
             this.Refresh(this._spawner.Counter);
+            this._loadingScreen.Inactive();
         });
     }
 
