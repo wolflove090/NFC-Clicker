@@ -39,10 +39,25 @@ public class NfcReader
     }
 
     /// <summary>
+    /// NFC書き込み後のコールバックを定義
+    /// </summary>
+    [MonoPInvokeCallback(typeof(Action))]
+    static void WriteCallback()
+    {
+        _onWrote?.Invoke();
+        _onWrote = null;
+    }
+
+    /// <summary>
     /// 外からコールバックを登録
     /// </summary>
     static Action<string> _onLoaded = null;
-    
+
+    /// <summary>
+    /// 外からコールバックを登録
+    /// </summary>
+    static Action _onWrote = null;
+
     /// <summary>
     /// データを読み込み
     /// </summary>
@@ -55,8 +70,9 @@ public class NfcReader
     /// <summary>
     /// データを保存
     /// </summary>
-    public static void SaveData(string data)
+    public static void SaveData(string data, Action onWrote)
     {
+        _onWrote = onWrote;
         WriteToNFCText(data);
     }
 

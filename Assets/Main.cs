@@ -74,6 +74,11 @@ public class Main : MonoBehaviour
     void SaveNfc()
     {
         Debug.Log("Save");
-        NfcReader.SaveData(this._spawner.Counter.ToString());
+
+        this._loadingScreen.Active();
+        
+        NfcReader.SaveData(this._spawner.Counter.ToString(), () => {
+            this._loadingScreen.Inactive();
+        });
     }
 }

@@ -51,7 +51,7 @@ var NFCPlugin = {
     },
 
     // NFCにテキストデータを書き込み
-    WriteToNFCText: function(dataPtr) {
+    WriteToNFCText: function(dataPtr, callbackPtr) {
         if ('NDEFReader' in window) {
             console.log("start write");
 
@@ -66,9 +66,15 @@ var NFCPlugin = {
             ndef.write(data, { signal: actlr.signal })
                 .then(() => {
                     console.log("NFCカードにデータを書き込みました: " + data);
+                    
+                    // C#側のコールバックを実行し、テキストを通知
+                    {{{ makeDynCall('v', 'callbackPtr') }}}();
                 })
                 .catch(error => {
                     console.error("NFCカードへの書き込みに失敗しました: ", error);
+
+                    // C#側のコールバックを実行し、テキストを通知
+                    {{{ makeDynCall('v', 'callbackPtr') }}}();
                 });
         } else {
             console.error('NFCがサポートされていないブラウザです。');
